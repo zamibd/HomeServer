@@ -1,0 +1,20 @@
+services:
+  traefik:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: traefik:latest
+    container_name: traefik
+    restart: unless-stopped
+    command:
+      - "--configFile=/traefik.yml"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./acme-LetsEncrypt.json:/acme-LetsEncrypt.json:rw
+      - ./acme-StepCA.json:/acme-StepCA.json:rw
+      - ./dynamic:/dynamic:ro
+      - ./logs:/logs:rw
+      - ./traefik.yml:/traefik.yml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro

@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: memos
+      POSTGRES_USER: memos
+      POSTGRES_PASSWORD: your-password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  memos:
+    image: neosmemo/memos:stable
+    depends_on:
+      - postgres
+    environment:
+      - MEMOS_DRIVER=postgres
+      - MEMOS_DSN=postgresql://memos:your-password@postgres:5432/memos
+    ports:
+      - "5230:5230"
+
+volumes:
+  postgres_data:

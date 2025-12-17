@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  routedns:
+    image: folbricht/routedns:latest
+    container_name: routedns
+    network_mode: "host"
+    restart: unless-stopped
+    volumes:
+      - /root/config.toml:/etc/routedns/config.toml:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    environment:
+      - RUST_LOG=info
+    # healthcheck is optional; adjust command if your image exposes an admin endpoint
+    healthcheck:
+      test: ["CMD-SHELL", "ss -ltn | grep -q ':53\\|:443\\|:853' || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
